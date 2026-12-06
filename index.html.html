@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ผู้เปียแชร์ วงแชร์</title>
+<style>
+:root{--bg:#faf5ff;--card:#fff;--text:#1d2433;--muted:#6b7280;--line:#e5e7eb;--primary:#7c3aed;--soft:#f3e8ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140e24;--card:#1e1733;--text:#ede9fe;--muted:#a79bc7;--line:#2e2548;--primary:#a78bfa;--soft:#2e1f55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140e24;--card:#1e1733;--text:#ede9fe;--muted:#a79bc7;--line:#2e2548;--primary:#a78bfa;--soft:#2e1f55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#0f9b8e,#2c7fb8);box-shadow:0 4px 18px rgba(44,127,184,.25)}
+body[data-g="1"] header{background:linear-gradient(135deg,#e0607e,#f2a36b);box-shadow:0 4px 18px rgba(224,96,126,.25)}
+header h1{margin:0;font-size:18px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;background:rgba(255,255,255,.2);color:#fff}
+.tabs button.on{background:#fff;color:#1d2433;font-weight:600}
+a.sheet{display:inline-block;margin-top:8px;color:#fff;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.stat{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stat div span{display:block;color:var(--muted);font-size:13px}
+.stat div b{font-size:20px}
+input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);width:100%;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.idx{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.main{flex:1;min-width:0}
+.name{font-weight:600}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.amt{text-align:right;font-weight:700;white-space:nowrap}
+.amt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+</style>
+</head>
+<body data-g="0">
+<header>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="tabs" id="tabs"></div>
+  <a class="sheet" href="https://docs.google.com/spreadsheets/d/1irFf3fcMIs9dfxbKaibiscgCcAQPXLjC/edit?gid=1320739653#gid=1320739653" target="_blank" rel="noopener">เปิดชีตข้อมูลจริง</a>
+</header>
+<main>
+  <div class="card stat" id="summary"></div>
+  <div class="card">
+    <input id="q" placeholder="ค้นหาชื่อผู้เปีย">
+    <div id="list"></div>
+  </div>
+</main>
+
+<script>
+// อัปเดตเฉพาะรายการผู้เปีย: round = งวดที่, name = ชื่อผู้รับ, bid = ดอกต่อเดือนที่ผู้รับจ่าย (งวดที่ 1 ไม่มีดอก)
+// ข้อมูลนี้ให้ตรงกับแท็บ ประมูล ในชีต ทุกครั้งที่มีผู้เปียใหม่
+const GROUPS = [
+  { key:'A', name:'วงแชร์ A', amount:1000, members:16, winners:[ {round:1, name:'เถ้า สนพ.', bid:0} ] },
+  { key:'B', name:'วงแชร์ B', amount:1000, members:16, winners:[ {round:1, name:'เถ้า สนพ.', bid:0} ] }
+];
+const TOTAL_ROUNDS = 16;
+const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('th-TH');
+const payDate = r => new Date(2027, r - 1, 1);
+const fmtDate = d => `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear() + 543}`;
+
+let gi = 0;
+
+function rowsFor(g){
+  const out = [];
+  for (const w of g.winners.slice().sort((a,b)=>a.round-b.round)){
+    const pool = g.winners.filter(x => x.round < w.round).reduce((s,x)=>s+(x.bid||0),0);
+    out.push({ round:w.round, name:w.name, bid:w.bid||0, pool, total: g.amount*g.members + pool, date: payDate(w.round) });
+  }
+  return out;
+}
+
+function render(){
+  const g = GROUPS[gi];
+  document.body.dataset.g = gi;
+  document.getElementById('title').textContent = g.name + ' · ' + g.members + ' คน · งวดละ ' + fmt(g.amount) + ' บาท';
+  document.getElementById('sub').textContent = 'เปียทุกวันที่ 1 ของเดือน ตั้งแต่ ' + fmtDate(payDate(1)) + ' ถึง ' + fmtDate(payDate(TOTAL_ROUNDS));
+  document.getElementById('tabs').innerHTML = GROUPS.map((x,i)=>`<button class="${i===gi?'on':''}" data-i="${i}">${esc(x.name)}</button>`).join('');
+
+  const rows = rowsFor(g);
+  const next = [];
+  for (let r=1; r<=TOTAL_ROUNDS; r++){ if (!g.winners.some(w=>w.round===r)) { next.push(r); break; } }
+  const nextTxt = next.length ? `งวดที่ ${next[0]} (${fmtDate(payDate(next[0]))})` : 'ครบทุกงวดแล้ว';
+  const totalBid = g.winners.reduce((s,w)=>s+(w.bid||0),0);
+  document.getElementById('summary').innerHTML = `
+    <div><span>เปียแล้ว</span><b>${rows.length} / ${TOTAL_ROUNDS} งวด</b></div>
+    <div><span>งวดถัดไปที่ยังไม่มีผู้เปีย</span><b style="font-size:15px">${nextTxt}</b></div>
+    <div><span>ดอกต่อเดือนรวมจากผู้เปียแล้ว</span><b>${fmt(totalBid)} ฿</b></div>`;
+
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const list = rows.filter(x => x.name.toLowerCase().includes(q));
+  document.getElementById('list').innerHTML = list.length ? list.map(x => `
+    <div class="row" data-name="${esc(x.name)}">
+      <div class="idx">${x.round}</div>
+      <div class="main">
+        <div class="name">${esc(x.name)}</div>
+        <div class="sub">${fmtDate(x.date)} · ดอกต่อเดือน ${fmt(x.bid)} ฿ · ดอกสมทบที่ได้ ${fmt(x.pool)} ฿</div>
+      </div>
+      <div class="amt">${fmt(x.total)} ฿<small>รับรวมงวดนี้</small></div>
+    </div>`).join('') : '<div class="empty">ยังไม่มีผู้เปียตามคำค้น</div>';
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  gi = Number(b.dataset.i); render();
+});
+document.getElementById('q').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
