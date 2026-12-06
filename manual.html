@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งานวงแชร์สำหรับเถ้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7c3aed;--purple-d:#5b21b6;--pink:#db2777;--pink-soft:#fce7f3;--purple-soft:#f3e8ff;--white:#ffffff;--gray:#6b7280;--gray-l:#e5e7eb;--gray-bg:#f9fafb;--text:#1f2937}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--gray-bg);color:var(--text);font-family:"Kanit","Sarabun",system-ui,sans-serif;font-size:14px;line-height:1.55}
+.page{max-width:820px;margin:20px auto;background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(124,58,237,.12)}
+header{background:linear-gradient(135deg,var(--purple) 0%,var(--pink) 100%);color:#fff;padding:22px 28px}
+header h1{margin:0;font-size:22px;font-weight:700}
+header p{margin:4px 0 0;opacity:.92;font-size:13px}
+.body{padding:20px 26px 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:1px solid var(--gray-l);border-radius:14px;padding:13px 15px;background:var(--white)}
+.box.wide{grid-column:1/-1}
+.box h2{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--purple-d);display:flex;align-items:center;gap:8px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.box.pink h2{color:var(--pink)}
+.box.pink .num{background:var(--pink)}
+.box ol,.box ul{margin:4px 0 0;padding-left:20px}
+.box li{margin:2px 0}
+.tag{display:inline-block;background:var(--purple-soft);color:var(--purple-d);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500}
+.tag.p{background:var(--pink-soft);color:var(--pink)}
+.muted{color:var(--gray);font-size:12.5px}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.key div{background:var(--purple-soft);border-radius:12px;padding:10px 12px;text-align:center}
+.key b{display:block;font-size:20px;color:var(--purple-d);font-weight:700}
+.key span{font-size:12px;color:var(--gray)}
+.key div.pk{background:var(--pink-soft)}
+.key div.pk b{color:var(--pink)}
+.warn{background:var(--pink-soft);border-radius:12px;padding:10px 14px;margin-top:12px;color:#9d174d;font-size:13px}
+footer{border-top:1px solid var(--gray-l);padding:10px 26px;color:var(--gray);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.key{grid-template-columns:1fr 1fr}}
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff}
+  .page{box-shadow:none;margin:0;max-width:none;border-radius:0}
+  .box{break-inside:avoid}
+  -webkit-print-color-adjust:exact;print-color-adjust:exact
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>คู่มือการใช้งานวงแชร์สำหรับเถ้า</h1>
+    <p>วง A และวง B · งวดละ 1,000 บาท · 16 งวด · เปียทุกวันที่ 1 ของเดือน ตั้งแต่ 1 ม.ค. 2570 ถึง 1 เม.ย. 2571</p>
+  </header>
+
+  <div class="body">
+    <div class="key">
+      <div><b>16,000</b><span>เงินเต็มต่อวง/งวด</span></div>
+      <div class="pk"><b>31 ธ.ค. 2569</b><span>เตือนก่อนวันเปียงวดแรก 1 วัน</span></div>
+      <div><b>1 เม.ย. 2571</b><span>งวดสุดท้าย (พ.ศ.)</span></div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+
+      <section class="box">
+        <h2><span class="num">1</span>ก่อนเริ่มใช้งาน</h2>
+        <ul>
+          <li>ตรวจรายชื่อ 16 คนของทั้งสองวงในแท็บ <span class="tag">ส่งเงิน</span></li>
+          <li>ตั้งเงินต่องวดและดอกขั้นต่ำในแท็บ <span class="tag">ตั้งค่า</span></li>
+          <li>ล้างข้อมูลทดลองทั้งหมด เหลืองวด 1 เป็นเถ้า สนพ.</li>
+          <li>ดาวน์โหลดไฟล์สำรองเก็บไว้ใน Drive</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2><span class="num">2</span>ทุกเดือน (ก่อนวันเปีย)</h2>
+        <ul>
+          <li>รวบรวมการโอนเงินจากสมาชิก</li>
+          <li>บันทึกทุกสลิปในแท็บ <span class="tag">สลิป</span> ทีละวง</li>
+          <li>ติ๊ก <b>1</b> ในแท็บ <span class="tag">ส่งเงิน</span> ของคนที่ส่งแล้ว</li>
+          <li>ดูแท็บ <span class="tag">สรุป</span> ว่าใครยังค้าง</li>
+        </ul>
+      </section>
+
+      <section class="box pink">
+        <h2><span class="num">3</span>วันเปียแชร์ (วันที่ 1)</h2>
+        <ul>
+          <li>หาผู้รับ คือคนที่เสนอดอกสูงสุด หรือจับฉลากถ้าไม่มีใครเสนอ</li>
+          <li>กรอกชื่อผู้รับและดอกต่อเดือนในแท็บ <span class="tag p">ประมูล</span></li>
+          <li>โอนให้ผู้รับ <b>16,000 + กองดอกสมทบ</b> ตามที่แท็บประมูลคำนวณ</li>
+          <li>แจ้งผู้เปียคนใหม่ให้ผมอัปเดตหน้าเว็บ</li>
+        </ul>
+      </section>
+
+      <section class="box pink">
+        <h2><span class="num">4</span>ดอกเบี้ย</h2>
+        <ul>
+          <li>งวดที่ 1 เถ้าได้เต็ม 16,000 ไม่มีดอก</li>
+          <li>ผู้เปียแล้วจ่ายดอกต่อเดือนไม่เกินวันสิ้นเดือน จนจบวง</li>
+          <li>ดอกสะสมนี้ไปให้ผู้เปียงวดถัดไปครั้งเดียวพร้อมเงินงวดนั้น</li>
+          <li>ไม่มีเบี้ยปรับ เถ้าติดตามการจ่ายเอง</li>
+        </ul>
+      </section>
+
+      <section class="box wide">
+        <h2><span class="num">5</span>การบันทึกสลิป 1 แถวต่อ 1 รายการโอน</h2>
+        <div class="grid" style="gap:10px">
+          <div>
+            <div class="muted">กรอก</div>
+            <div>วันที่, วง (วง A หรือ วง B), งวด, ชื่อผู้ส่ง, ยอดในสลิป, วันเวลาในสลิป, เลขอ้างอิง</div>
+          </div>
+          <div>
+            <div class="muted">ระบบตรวจให้</div>
+            <div><b>ตรวจยอด:</b> ตรง หรือ ไม่ตรง กับยอดที่ควรโอนในเดือนนั้น (1,000 บาท + ดอกของคนที่เปียแล้ว) &nbsp;·&nbsp; <b>ตรวจซ้ำ:</b> ปกติ หรือ ซ้ำ</div>
+          </div>
+        </div>
+        <div class="warn" style="margin-top:10px">สมาชิกที่เล่น 2 วงและโอนรวมกัน ให้กรอก 2 แถว แถวละวง ยอดแยกวงละเท่ากัน ใช้เลขอ้างอิงเดียวกัน</div>
+      </section>
+
+      <section class="box wide">
+        <h2><span class="num">6</span>กติกาที่ตกลงไว้</h2>
+        <div class="grid" style="gap:10px">
+          <div>
+            <div>คนที่เสนอดอกสูงสุดในแต่ละงวดได้เปีย ต้องเสนอไม่ต่ำกว่าดอกขั้นต่ำ</div>
+          </div>
+          <div>
+            <div>ถ้าดอกเท่ากัน เถ้าตัดสินเองตามที่ตกลงกับสมาชิก</div>
+          </div>
+          <div>
+            <div>ใครเปียแล้วจะไม่ได้เปียซ้ำ และดอกของทุกงวดที่ผ่านมาไปถึงผู้เปียงวดถัดไป</div>
+          </div>
+          <div>
+            <div>ถ้าไม่มีใครเสนอดอก ใช้การจับฉลากจากคนที่ยังไม่เคยเปีย แล้วใช้ดอกขั้นต่ำ</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>หน้าเว็บใช้ดูผู้เปียและยอดภาพรวม ข้อมูลจริงอยู่ในชีต</span>
+    <span>ไม่ใช่คำแนะนำทางกฎหมาย ควรให้ผู้เชี่ยวชาญตรวจถ้าวงมีขนาดใหญ่</span>
+  </footer>
+</div>
+</body>
+</html>
